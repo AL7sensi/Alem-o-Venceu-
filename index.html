@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEMÃO VENCEU 👑</title>
+    <style>
+        :root {
+            --primary-color: #ff0000;
+            --bg-overlay: rgba(0, 0, 0, 0.9);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: url('https://i.pinimg.com/736x/f0/ef/63/f0ef63a40f7d8799a13fd37a5c153f8e.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; color: white; overflow: hidden;
+        }
+
+        .panel {
+            width: 350px;
+            background: var(--bg-overlay);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), inset 0 0 10px var(--primary-color);
+            backdrop-filter: blur(8px);
+            position: relative;
+        }
+
+        .header {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .content {
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            margin: 15px 0 10px;
+            color: #888;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid transparent;
+            transition: 0.2s;
+        }
+
+        .option:hover {
+            border-left-color: var(--primary-color);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .option span { font-size: 0.9rem; font-weight: 500; }
+
+        /* Switch Estilizado */
+        .switch {
+            position: relative; display: inline-block;
+            width: 45px; height: 22px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute; cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333;
+            transition: .3s; border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute; content: "";
+            height: 16px; width: 16px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .3s; border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--primary-color); box-shadow: 0 0 10px var(--primary-color); }
+        input:checked + .slider:before { transform: translateX(23px); }
+
+        .color-group {
+            margin-top: 20px;
+            padding: 10px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        #themeColor {
+            width: 100%; height: 30px; border: none; cursor: pointer; background: none;
+        }
+
+        .footer {
+            text-align: center; padding: 10px; font-size: 0.65rem; color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <div class="header">ALEMÃO VENCEU 👑</div>
+
+    <div class="content">
+        <div class="section-title">Aimbot & Regedit</div>
+        <div class="option"><span>Aim Bot Full HS</span><label class="switch"><input type="checkbox" class="save-state" id="hs"><span class="slider"></span></label></div>
+        <div class="option"><span>Aim Bot Lite (40/60)</span><label class="switch"><input type="checkbox" class="save-state" id="lite"><span class="slider"></span></label></div>
+        <div class="option"><span>Aim Kill (Troca Arma)</span><label class="switch"><input type="checkbox" class="save-state" id="kill"><span class="slider"></span></label></div>
+
+        <div class="section-title">Visual ESP</div>
+        <div class="option"><span>Esp Visual</span><label class="switch"><input type="checkbox" class="save-state" id="v_esp"><span class="slider"></span></label></div>
+        <div class="option"><span>Esp Holograma</span><label class="switch"><input type="checkbox" class="save-state" id="v_holo"><span class="slider"></span></label></div>
+        <div class="option"><span>Esp Linha</span><label class="switch"><input type="checkbox" class="save-state" id="v_line"><span class="slider"></span></label></div>
+
+        <div class="section-title">Sistema</div>
+        <div class="option"><span>Bypass Anti-Ban</span><label class="switch"><input type="checkbox" class="save-state" id="bypass"><span class="slider"></span></label></div>
+
+        <div class="color-group">
+            <span style="font-size: 0.8rem;">COR PERSONALIZADA</span>
+            <input type="color" id="themeColor" value="#ff0000">
+        </div>
+    </div>
+
+    <div class="footer">ALEMÃO SENSI PRO | ANTI-DETECTOR ATIVO</div>
+</div>
+
+<script>
+    const colorPicker = document.getElementById('themeColor');
+    const checkboxes = document.querySelectorAll('.save-state');
+
+    // 1. Carrega as configurações salvas ao abrir
+    window.onload = () => {
+        // Carrega Cor
+        const savedColor = localStorage.getItem('panelColor') || '#ff0000';
+        updateColor(savedColor);
+        colorPicker.value = savedColor;
+
+        // Carrega cada checkbox
+        checkboxes.forEach(box => {
+            const state = localStorage.getItem(box.id);
+            if (state === 'true') box.checked = true;
+        });
+    };
+
+    // 2. Salva a cor quando alterada
+    colorPicker.addEventListener('input', (e) => {
+        updateColor(e.target.value);
+        localStorage.setItem('panelColor', e.target.value);
+    });
+
+    // 3. Salva o estado do checkbox (Não desativa sozinho!)
+    checkboxes.forEach(box => {
+        box.addEventListener('change', () => {
+            localStorage.setItem(box.id, box.checked);
+        });
+    });
+
+    function updateColor(color) {
+        document.documentElement.style.setProperty('--primary-color', color);
+    }
+</script>
+
+</body>
+</html>
